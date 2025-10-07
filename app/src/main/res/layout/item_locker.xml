@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_locker.xml
+    Layout cho mỗi ô tủ trong grid
+-->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardLocker"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/background_white">
+
+    <LinearLayout
+        android:id="@+id/layoutLockerContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="16dp"
+        android:background="@drawable/gradient_locker_empty">
+
+        <!-- Status Icon Circle -->
+        <FrameLayout
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginBottom="12dp">
+
+            <!-- Colored Circle Background -->
+            <View
+                android:id="@+id/viewLockerIconBg"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/circle_status_empty" />
+
+            <!-- Icon -->
+            <ImageView
+                android:id="@+id/ivLockerIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_lock_open"
+                app:tint="@color/text_white"
+                tools:src="@drawable/ic_lock_open" />
+        </FrameLayout>
+
+        <!-- Locker Number -->
+        <TextView
+            android:id="@+id/tvLockerNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="#001"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:fontFamily="@font/roboto"
+            android:textFontWeight="500"
+            android:layout_marginBottom="4dp"
+            tools:text="#001" />
+
+        <!-- Status Text -->
+        <TextView
+            android:id="@+id/tvLockerStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Trống"
+            android:textColor="@color/green_800"
+            android:textSize="12sp"
+            android:fontFamily="@font/roboto"
+            android:textFontWeight="500"
+            android:alpha="0.75"
+            android:layout_marginBottom="4dp"
+            tools:text="Trống" />
+
+        <!-- Location Text -->
+        <TextView
+            android:id="@+id/tvLockerLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tầng 1 - Khu A"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp"
+            android:fontFamily="@font/roboto"
+            android:alpha="0.6"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            tools:text="Tầng 1 - Khu A" />
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
