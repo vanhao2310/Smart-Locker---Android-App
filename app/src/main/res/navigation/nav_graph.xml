@@ -7,27 +7,27 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.hust.smart_locker.fragments.HomeFragment"
+        android:name="com.hust.smart_locker.ui.home.HomeFragment"
         android:label="fragment_home"
         tools:layout="@layout/fragment_home" />
     <fragment
         android:id="@+id/historyFragment"
-        android:name="com.hust.smart_locker.fragments.HistoryFragment"
+        android:name="com.hust.smart_locker.ui.history.HistoryFragment"
         android:label="fragment_history"
         tools:layout="@layout/fragment_history" />
     <fragment
         android:id="@+id/qrFragment"
-        android:name="com.hust.smart_locker.fragments.QrFragment"
+        android:name="com.hust.smart_locker.ui.qr.QrFragment"
         android:label="fragment_qr"
         tools:layout="@layout/fragment_qr" />
     <fragment
         android:id="@+id/notificationFragment"
-        android:name="com.hust.smart_locker.fragments.NotificationFragment"
+        android:name="com.hust.smart_locker.ui.notification.NotificationFragment"
         android:label="fragment_notification"
         tools:layout="@layout/fragment_notification" />
     <fragment
         android:id="@+id/profileFragment"
-        android:name="com.hust.smart_locker.fragments.ProfileFragment"
+        android:name="com.hust.smart_locker.ui.profile.ProfileFragment"
         android:label="fragment_profile"
         tools:layout="@layout/fragment_profile" />
 </navigation>

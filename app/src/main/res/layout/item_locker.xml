@@ -8,7 +8,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardLocker"
-    android:layout_width="match_parent"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
     app:cardCornerRadius="12dp"
@@ -20,18 +20,18 @@
 
     <LinearLayout
         android:id="@+id/layoutLockerContent"
-        android:layout_width="match_parent"
+        android:layout_width="108dp"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
+        android:background="@drawable/gradient_locker_empty"
         android:gravity="center"
-        android:padding="16dp"
-        android:background="@drawable/gradient_locker_empty">
+        android:orientation="vertical"
+        android:padding="16dp">
 
         <!-- Status Icon Circle -->
         <FrameLayout
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:layout_marginBottom="12dp">
+            android:layout_marginBottom="5dp">
 
             <!-- Colored Circle Background -->
             <View
@@ -56,12 +56,12 @@
             android:id="@+id/tvLockerNumber"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:fontFamily="@font/roboto"
             android:text="#001"
             android:textColor="@color/text_primary"
-            android:textSize="18sp"
-            android:fontFamily="@font/roboto"
             android:textFontWeight="500"
-            android:layout_marginBottom="4dp"
+            android:textSize="18sp"
             tools:text="#001" />
 
         <!-- Status Text -->
@@ -69,13 +69,13 @@
             android:id="@+id/tvLockerStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:alpha="0.75"
+            android:fontFamily="@font/roboto"
             android:text="Trống"
             android:textColor="@color/green_800"
-            android:textSize="12sp"
-            android:fontFamily="@font/roboto"
             android:textFontWeight="500"
-            android:alpha="0.75"
-            android:layout_marginBottom="4dp"
+            android:textSize="12sp"
             tools:text="Trống" />
 
         <!-- Location Text -->
@@ -83,14 +83,14 @@
             android:id="@+id/tvLockerLocation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:alpha="0.6"
+            android:ellipsize="end"
+            android:fontFamily="@font/roboto"
+            android:gravity="center"
+            android:maxLines="1"
             android:text="Tầng 1 - Khu A"
             android:textColor="@color/text_primary"
             android:textSize="12sp"
-            android:fontFamily="@font/roboto"
-            android:alpha="0.6"
-            android:gravity="center"
-            android:maxLines="1"
-            android:ellipsize="end"
             tools:text="Tầng 1 - Khu A" />
     </LinearLayout>
 

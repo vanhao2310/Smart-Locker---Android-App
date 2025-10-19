@@ -1,0 +1,70 @@
+package com.hust.smart_locker.ui.home
+
+import android.util.Log
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MediatorLiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.hust.smart_locker.data.models.Locker
+import com.hust.smart_locker.data.models.User
+import com.hust.smart_locker.data.repository.LockerRepository
+import com.hust.smart_locker.data.repository.UserRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class HomeViewModel @Inject constructor(
+    private val userRepository: UserRepository,
+    private val lockerRepository: LockerRepository
+): ViewModel() {
+    private val _userLiveData: MediatorLiveData<User> = MediatorLiveData<User>()
+    val userLiveData: LiveData<User> = _userLiveData
+
+
+    private val _lockersLiveData = MediatorLiveData<List<Locker>>()
+    val lockersLiveData: LiveData<List<Locker>> = _lockersLiveData
+
+    private val _isLoading = MutableLiveData<Boolean>()
+    val isLoading: LiveData<Boolean> = _isLoading
+
+    init {
+        observeUserFromDB()
+        refresh()
+        observeLockersFromDB()
+    }
+
+    private fun observeUserFromDB() {
+        // Lấy LiveData từ repository (Room)
+        val user = userRepository.getUserInfo()
+        // MediatorLiveData cho phép lắng nghe LiveData khác
+        _userLiveData.addSource(user) { u ->
+            _userLiveData.value = u
+        }
+    }
+
+    private fun observeLockersFromDB() {
+        val lockers = lockerRepository.getAllLockersFromDB()
+        _lockersLiveData.addSource(lockers) { l ->
+            _lockersLiveData.value = l
+        }
+    }
+
+    fun refresh() {
+        viewModelScope.launch {
+            try {
+                _isLoading.value = true
+                val response = lockerRepository.refreshLockers()
+                _lockersLiveData.postValue(response.getOrNull()?.lockers ?: emptyList())
+
+            } catch (e: Exception) {
+                Log.e("Error", e.toString())
+                _lockersLiveData.value = emptyList()
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+
+}
