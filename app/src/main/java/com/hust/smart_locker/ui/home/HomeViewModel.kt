@@ -26,6 +26,15 @@ class HomeViewModel @Inject constructor(
     private val _lockersLiveData = MediatorLiveData<List<Locker>>()
     val lockersLiveData: LiveData<List<Locker>> = _lockersLiveData
 
+    private val _emptyCount = MutableLiveData(0)
+    val emptyCount: LiveData<Int> = _emptyCount
+
+    private val _usingCount = MutableLiveData(0)
+    val usingCount: LiveData<Int> = _usingCount
+
+    private val _errorCount = MutableLiveData(0)
+    val errorCount: LiveData<Int> = _errorCount
+
     private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> = _isLoading
 
@@ -48,6 +57,11 @@ class HomeViewModel @Inject constructor(
         val lockers = lockerRepository.getAllLockersFromDB()
         _lockersLiveData.addSource(lockers) { l ->
             _lockersLiveData.value = l
+
+            //update status card
+            _emptyCount.value = l.count { it.status == "FREE" }
+            _usingCount.value = l.count { it.status == "IN_USE" }
+            _errorCount.value = l.count { it.status == "ERROR" }
         }
     }
 
@@ -55,8 +69,7 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 _isLoading.value = true
-                val response = lockerRepository.refreshLockers()
-                _lockersLiveData.postValue(response.getOrNull()?.lockers ?: emptyList())
+                lockerRepository.refreshLockers()
 
             } catch (e: Exception) {
                 Log.e("Error", e.toString())

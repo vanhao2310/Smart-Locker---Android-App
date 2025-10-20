@@ -29,9 +29,12 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:labelVisibilityMode="labeled"
+        app:itemBackground="@drawable/bottom_nav_item_background"
         android:background="@drawable/gradient_bottom_nav"
         app:itemIconTint="@color/nav_icon_inactive"
         app:itemTextColor="@color/nav_icon_inactive"
+        app:itemRippleColor="@android:color/transparent"
+        app:itemActiveIndicatorStyle="@null"
         app:menu="@menu/bottom_menu"/>
 
 

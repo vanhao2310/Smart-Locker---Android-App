@@ -148,7 +148,7 @@
     <!-- ============================================ -->
 
     <!-- Bottom Navigation Bar -->
-    <color name="nav_background_primary">#8B0000</color>
+    <color name="nav_background_primary">#B91C1C</color>
     <color name="nav_background_secondary">#7F0000</color>
     <color name="nav_background_via">#991B1B</color>
     <color name="nav_icon_active">#FFFFFF</color>

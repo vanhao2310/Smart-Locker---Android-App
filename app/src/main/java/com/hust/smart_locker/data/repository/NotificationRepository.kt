@@ -4,8 +4,8 @@ import android.util.Log
 import androidx.lifecycle.LiveData
 import com.hust.smart_locker.data.local.Dao
 import com.hust.smart_locker.data.models.Notification
-import com.hust.smart_locker.data.models.NotificationResponse
-import com.hust.smart_locker.data.models.UpdateNotificationRequest
+import com.hust.smart_locker.data.models.rq_rsp_object.NotificationResponse
+import com.hust.smart_locker.data.models.rq_rsp_object.UpdateNotificationRequest
 import com.hust.smart_locker.data.remote.SmartLockerApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -31,6 +31,7 @@ class NotificationRepository @Inject constructor(
                         Result.failure(Exception("Response body is null"))
                     }
                 } else {
+                    Log.e("Error", response.toString())
                     Log.e("Error", "Get list notifications failed with code: ${response.code()}")
                     Result.failure(Exception("Error: ${response.code()}"))
                 }
@@ -47,6 +48,7 @@ class NotificationRepository @Inject constructor(
                 val response = apiService.updateNotificationStatus(UpdateNotificationRequest(notificationId, isRead))
                 if (response.isSuccessful) {
                     val notification = response.body()
+                    Log.e("Log", notification.toString())
                     if (notification != null) {
                         dao.updateNotification(notification)
                     } else {

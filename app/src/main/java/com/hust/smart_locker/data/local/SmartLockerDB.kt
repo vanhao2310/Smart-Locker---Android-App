@@ -9,7 +9,7 @@ import com.hust.smart_locker.data.models.Locker
 import com.hust.smart_locker.data.models.Notification
 import com.hust.smart_locker.data.models.User
 
-@Database(entities = [User::class, Locker::class, Notification::class, History::class], version = 7, exportSchema = false)
+@Database(entities = [User::class, Locker::class, Notification::class, History::class], version = 9, exportSchema = false)
 abstract class SmartLockerDB: RoomDatabase() {
 
     abstract fun dao(): Dao

@@ -3,7 +3,7 @@ package com.hust.smart_locker.data.repository
 import android.util.Log
 import androidx.lifecycle.LiveData
 import com.hust.smart_locker.data.local.Dao
-import com.hust.smart_locker.data.models.ListLockerResponse
+import com.hust.smart_locker.data.models.rq_rsp_object.ListLockerResponse
 import com.hust.smart_locker.data.models.Locker
 import com.hust.smart_locker.data.remote.SmartLockerApi
 import kotlinx.coroutines.Dispatchers

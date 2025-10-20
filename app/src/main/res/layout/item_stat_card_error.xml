@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_stat_card.xml
+    Layout cho mỗi card thống kê (Tủ trống, Đang sử dụng, Lỗi, Của bạn)
+-->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardStat"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="4dp"
+    android:clickable="false"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/background_white">
+
+    <LinearLayout
+        android:id="@+id/layoutStatContent"
+        android:layout_width="110dp"
+        android:layout_height="match_parent"
+        android:background="@drawable/gradient_stat_card_error"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Icon Circle -->
+        <FrameLayout
+            android:layout_width="48dp"
+            android:layout_height="48dp">
+
+            <!-- Outer Gradient Circle -->
+            <View
+                android:id="@+id/viewIconCircle"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/gradient_circle_yellow" />
+
+            <!-- Inner White Circle -->
+            <View
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:background="@drawable/circle_white" />
+
+            <!-- Status Dot -->
+            <View
+                android:id="@+id/viewStatusDot"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_gravity="center"
+                android:background="@drawable/circle_status_error" />
+        </FrameLayout>
+
+        <!-- Count -->
+        <TextView
+            android:id="@+id/tvStatCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/roboto"
+            android:text="0"
+            android:textColor="@color/status_error_text"
+            android:textFontWeight="500"
+            android:textSize="20sp"
+            tools:text="5" />
+
+        <!-- Label -->
+        <TextView
+            android:id="@+id/tvStatLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/roboto"
+            android:text="Tủ Lỗi"
+            android:textColor="@color/status_error_text"
+            android:textFontWeight="500"
+            android:textSize="14sp"
+            tools:text="Tủ Lỗi" />
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

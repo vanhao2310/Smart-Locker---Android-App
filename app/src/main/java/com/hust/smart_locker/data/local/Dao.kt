@@ -33,6 +33,7 @@ interface Dao {
     @Query("SELECT * FROM lockers")
     fun getAllLockers(): LiveData<List<Locker>>
 
+
     //Notification Dao
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertListNotification(notifications: List<Notification>)

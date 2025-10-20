@@ -24,7 +24,7 @@ class LockerAdapter(
                 if (locker.status.uppercase() == "FREE") {
                         binding.tvLockerStatus.text = "Trống"
                         binding.tvLockerStatus.setTextColor(
-                            ContextCompat.getColor(binding.root.context, R.color.green_800)
+                            ContextCompat.getColor(binding.root.context, R.color.status_empty_text)
                         )
                         binding.ivLockerIcon.setImageResource(R.drawable.ic_lock_open)
                         binding.viewLockerIconBg.setBackgroundResource(R.drawable.circle_status_empty)
@@ -58,13 +58,19 @@ class LockerAdapter(
         }
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): LockerViewHolder {
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): LockerViewHolder {
         val inflater = LayoutInflater.from(parent.context)
         val binding = ItemLockerBinding.inflate(inflater, parent, false)
         return LockerViewHolder(binding)
     }
 
-    override fun onBindViewHolder(holder: LockerViewHolder, position: Int) {
+    override fun onBindViewHolder(
+        holder: LockerViewHolder,
+        position: Int
+    ) {
         holder.bind(lockers[position])
     }
 

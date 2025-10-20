@@ -37,9 +37,15 @@ class HomeFragment : Fragment() {
         observeUserInfo()
         setupRecyclerView()
         observeLockers()
+
         binding.btnRefresh.setOnClickListener {
             viewModel.refresh()
         }
+
+        observerEmptyLocker()
+        observerUsingLocker()
+        observerErrorLocker()
+
     }
 
     private fun setupRecyclerView() {
@@ -73,5 +79,22 @@ class HomeFragment : Fragment() {
         }
     }
 
+    private fun observerUsingLocker() {
+        viewModel.usingCount.observe(viewLifecycleOwner) { count ->
+            binding.cardUsing.tvStatCount.text = count.toString()
+        }
+    }
+
+    private fun observerEmptyLocker() {
+        viewModel.emptyCount.observe(viewLifecycleOwner) { count ->
+            binding.cardEmpty.tvStatCount.text = count.toString()
+        }
+    }
+
+    private fun observerErrorLocker() {
+        viewModel.errorCount.observe(viewLifecycleOwner) { count ->
+            binding.cardError.tvStatCount.text = count.toString()
+        }
+    }
 
 }

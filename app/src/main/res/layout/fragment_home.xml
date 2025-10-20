@@ -190,21 +190,32 @@
             </LinearLayout>
 
             <!-- Stats RecyclerView -->
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvStats"
+            <LinearLayout
+                android:id="@+id/layoutStats"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
                 android:layout_marginTop="24dp"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="26dp"
                 android:layout_marginEnd="16dp"
-                android:nestedScrollingEnabled="false"
                 app:layout_constraintTop_toBottomOf="@id/searchCard"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                tools:itemCount="4"
-                tools:listitem="@layout/item_stat_card"
-                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-                app:spanCount="2" />
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <include
+                    android:id="@+id/cardEmpty"
+                    layout="@layout/item_stat_card_free"/>
+
+                <include
+                    android:id="@+id/cardUsing"
+                    layout="@layout/item_stat_card_in_use"/>
+
+                <include
+                    android:id="@+id/cardError"
+                    layout="@layout/item_stat_card_error"/>
+
+            </LinearLayout>
 
             <!-- Locker Grid Card -->
             <LinearLayout
@@ -218,7 +229,7 @@
                 android:layout_marginStart="24dp"
                 android:layout_marginEnd="24dp"
                 android:layout_marginBottom="24dp"
-                app:layout_constraintTop_toBottomOf="@id/rvStats"
+                app:layout_constraintTop_toBottomOf="@id/layoutStats"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent">

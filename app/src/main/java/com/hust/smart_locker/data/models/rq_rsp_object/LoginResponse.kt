@@ -1,4 +1,6 @@
-package com.hust.smart_locker.data.models
+package com.hust.smart_locker.data.models.rq_rsp_object
+
+import com.hust.smart_locker.data.models.User
 
 data class LoginResponse(
     val id: Int,

@@ -10,7 +10,8 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    android:padding="12dp">
+    android:padding="12dp"
+    android:id="@+id/cardItem">
 
     <!-- Left Border -->
     <View
