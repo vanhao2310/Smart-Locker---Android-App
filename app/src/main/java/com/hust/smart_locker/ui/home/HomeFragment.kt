@@ -41,16 +41,25 @@ class HomeFragment : Fragment() {
         binding.btnRefresh.setOnClickListener {
             viewModel.refresh()
         }
+        binding.swipeRefreshLayout.setOnRefreshListener {
+            viewModel.refresh()
+        }
 
         observerEmptyLocker()
         observerUsingLocker()
         observerErrorLocker()
+        observeLoading()
+        observeActionMessage()
 
     }
 
     private fun setupRecyclerView() {
         lockerAdapter = LockerAdapter(emptyList()) { locker ->
-            Toast.makeText(requireContext(), "Locker: ${locker.id}", Toast.LENGTH_SHORT).show()
+            val dialog = DialogLockerDetail()
+            val bundle = Bundle()
+            bundle.putParcelable("locker", locker)
+            dialog.arguments = bundle
+            dialog.show(parentFragmentManager, "DialogLockerDetail")
         }
 
         binding.rvLockers.apply {
@@ -61,7 +70,7 @@ class HomeFragment : Fragment() {
 
     private fun observeLoading() {
         viewModel.isLoading.observe(viewLifecycleOwner) { loading ->
-            binding.progressBar.visibility = if (loading) View.VISIBLE else View.GONE
+            binding.swipeRefreshLayout.isRefreshing = loading
         }
     }
 
@@ -94,6 +103,12 @@ class HomeFragment : Fragment() {
     private fun observerErrorLocker() {
         viewModel.errorCount.observe(viewLifecycleOwner) { count ->
             binding.cardError.tvStatCount.text = count.toString()
+        }
+    }
+
+    private fun observeActionMessage() {
+        viewModel.actionMessage.observe(viewLifecycleOwner) { message ->
+            Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
         }
     }
 

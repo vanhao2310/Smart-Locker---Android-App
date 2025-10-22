@@ -22,9 +22,11 @@ class HomeViewModel @Inject constructor(
     private val _userLiveData: MediatorLiveData<User> = MediatorLiveData<User>()
     val userLiveData: LiveData<User> = _userLiveData
 
-
     private val _lockersLiveData = MediatorLiveData<List<Locker>>()
     val lockersLiveData: LiveData<List<Locker>> = _lockersLiveData
+
+    private val _actionMessage = MutableLiveData<String>()
+    val actionMessage: LiveData<String> = _actionMessage
 
     private val _emptyCount = MutableLiveData(0)
     val emptyCount: LiveData<Int> = _emptyCount
@@ -74,6 +76,69 @@ class HomeViewModel @Inject constructor(
             } catch (e: Exception) {
                 Log.e("Error", e.toString())
                 _lockersLiveData.value = emptyList()
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+
+    fun borrowLocker(locker: Locker) {
+        viewModelScope.launch {
+            try {
+                _isLoading.value = true
+                val result = lockerRepository.borrowLocker(locker.id)
+                if (result.isSuccess) {
+                    _actionMessage.value = "Mượn tủ thành công!"
+                    lockerRepository.refreshLockers()
+                } else {
+                    _actionMessage.value = "Mượn tủ thất bại!"
+                    Log.e("Locker", "Borrow failed: ${result.exceptionOrNull()?.message}")
+                }
+
+            } catch (e: Exception) {
+                Log.e("Locker", "Borrow failed: ${e.message}")
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+
+    fun openLocker(locker: Locker) {
+        viewModelScope.launch {
+            try {
+                _isLoading.value = true
+                val result = lockerRepository.openLocker(locker.id)
+                if (result.isSuccess) {
+                    _actionMessage.value = "Mở tủ thành công!"
+                    lockerRepository.refreshLockers()
+                } else {
+                    _actionMessage.value = "Mở tủ thất bại!"
+                    Log.e("Locker", "Open failed: ${result.exceptionOrNull()?.message}")
+                }
+
+            } catch (e: Exception) {
+                Log.e("Locker", "Open failed: ${e.message}")
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+
+    fun returnLocker(locker: Locker) {
+        viewModelScope.launch {
+            try {
+                _isLoading.value = true
+                val result = lockerRepository.returnLocker(locker.id)
+                if (result.isSuccess) {
+                    _actionMessage.value = "Trả tủ thành công!"
+                    lockerRepository.refreshLockers()
+                } else {
+                    _actionMessage.value = "Trả tủ thất bại!"
+                    Log.e("Locker", "Return failed: ${result.exceptionOrNull()?.message}")
+                }
+
+            } catch (e: Exception) {
+                Log.e("Locker", "Return failed: ${e.message}")
             } finally {
                 _isLoading.value = false
             }

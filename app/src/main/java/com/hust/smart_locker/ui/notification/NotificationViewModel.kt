@@ -74,5 +74,20 @@ class NotificationViewModel @Inject constructor(
         }
     }
 
+    fun refresh() {
+        viewModelScope.launch {
+            try {
+                _isLoading.value = true
+                val userId = userLiveData.value?.id ?: return@launch
+                notificationRepository.getNotificationsRemote(userId)
+            } catch (e: Exception) {
+                Log.e("Error", e.toString())
+                _notificationsLiveData.value = emptyList()
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+
 
 }

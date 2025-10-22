@@ -33,7 +33,7 @@ class HistoryFragment : Fragment() {
         observerUserInfo()
         setUpRecyclerView()
         observeHistories()
-//        observeLoading()
+        observeLoading()
 
         binding.btnFilterAll.setOnClickListener {
             historyAdapter.filter("ALL")
@@ -47,6 +47,10 @@ class HistoryFragment : Fragment() {
         }
         binding.btnFilterUnlock.setOnClickListener {
             historyAdapter.filter("OPEN")
+        }
+
+        binding.swipeRefreshLayout.setOnRefreshListener {
+            viewModel.refresh()
         }
     }
 
@@ -69,5 +73,10 @@ class HistoryFragment : Fragment() {
         viewModel.userLiveData.observe(viewLifecycleOwner){}
     }
 
+    private fun observeLoading() {
+        viewModel.isLoading.observe(viewLifecycleOwner) {
+            binding.swipeRefreshLayout.isRefreshing = false
+        }
+    }
 
 }

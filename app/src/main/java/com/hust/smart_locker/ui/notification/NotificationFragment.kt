@@ -34,13 +34,22 @@ class NotificationFragment : Fragment() {
         observeUserInfo()
         setUpRecyclerView()
         observeNotifications()
-//        observeLoading()
+        observeLoading()
 
         binding.btnFilterAll.setOnClickListener {
             notificationAdapter.filter(true)
         }
         binding.btnFilterUnread.setOnClickListener {
             notificationAdapter.filter(false)
+        }
+        binding.swipeRefreshLayout.setOnRefreshListener {
+            viewModel.refresh()
+        }
+    }
+
+    private fun observeLoading() {
+        viewModel.isLoading.observe(viewLifecycleOwner) {
+            binding.swipeRefreshLayout.isRefreshing = false
         }
     }
 

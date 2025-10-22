@@ -64,4 +64,19 @@ class HistoryViewModel @Inject constructor(
             }
         }
     }
+
+    fun refresh() {
+        viewModelScope.launch {
+            try{
+                _isLoading.value = true
+                val userId = userLiveData.value?.id ?: return@launch
+                historyRepository.getAllHistoriesRemote(userId)
+            } catch (e: Exception) {
+                Log.e("Error", e.toString())
+                _historiesLiveData.value = emptyList()
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
 }

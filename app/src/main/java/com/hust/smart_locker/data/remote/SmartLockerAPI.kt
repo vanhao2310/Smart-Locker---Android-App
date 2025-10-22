@@ -21,6 +21,13 @@ interface SmartLockerApi {
 
     @GET("control/")
     suspend fun getAllLockers(): Response<ListLockerResponse>
+    @POST("control/open")
+    suspend fun openLocker(@Body body: Map<String, String>): Response<Map<String, String>>
+    @POST("control/borrow")
+    suspend fun borrowLocker(@Body body: Map<String, String>): Response<Map<String, String>>
+    @POST("control/return")
+    suspend fun returnLocker(@Body body: Map<String, String>): Response<Map<String, String>>
+
 
     @GET("notifications/user/{userId}")
     suspend fun getAllNotificationsByUserId(@Path("userId") userId: Int): Response<NotificationResponse>

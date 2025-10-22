@@ -53,4 +53,77 @@ class LockerRepository @Inject constructor(
     fun getAllLockersFromDB(): LiveData<List<Locker>> {
         return dao.getAllLockers()
     }
+
+    suspend fun borrowLocker(lockerId: String): Result<String> {
+        return withContext(Dispatchers.IO) {
+            try {
+                val response = apiService.borrowLocker(
+                    mapOf("lockerId" to lockerId)
+                )
+
+                if (response.isSuccessful) {
+                    val message = response.body()?.get("message")
+                    if (message != null) {
+                        Result.success(message)
+                    } else {
+                        Result.failure(Exception("Response message is null"))
+                    }
+                } else {
+                    val errorMsg = response.errorBody()?.string() ?: "Unknown error"
+                    Result.failure(Exception("Error ${response.code()}: $errorMsg"))
+                }
+            } catch (e: Exception) {
+                Result.failure(e)
+            }
+        }
+    }
+
+    suspend fun openLocker(lockerId: String): Result<String> {
+        return withContext(Dispatchers.IO) {
+            try {
+                val response = apiService.openLocker(
+                    mapOf("lockerId" to lockerId)
+                )
+
+                if (response.isSuccessful) {
+                    val message = response.body()?.get("message")
+                    if (message != null) {
+                        Result.success(message)
+                    } else {
+                        Result.failure(Exception("Response message is null"))
+                    }
+                } else {
+                    val errorMsg = response.errorBody()?.string() ?: "Unknown error"
+                    Result.failure(Exception("Error ${response.code()}: $errorMsg"))
+                }
+            } catch (e: Exception) {
+                Result.failure(e)
+            }
+        }
+    }
+
+    suspend fun returnLocker(lockerId: String): Result<String> {
+        return withContext(Dispatchers.IO) {
+            try {
+                val response = apiService.returnLocker(
+                    mapOf("lockerId" to lockerId)
+                )
+
+                if (response.isSuccessful) {
+                    val message = response.body()?.get("message")
+                    if (message != null) {
+                        Result.success(message)
+                    } else {
+                        Result.failure(Exception("Response message is null"))
+                    }
+                } else {
+                    val errorMsg = response.errorBody()?.string() ?: "Unknown error"
+                    Result.failure(Exception("Error ${response.code()}: $errorMsg"))
+                }
+            } catch (e: Exception) {
+                Result.failure(e)
+            }
+        }
+    }
+
 }
