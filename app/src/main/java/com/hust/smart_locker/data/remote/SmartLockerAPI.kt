@@ -7,9 +7,13 @@ import com.hust.smart_locker.data.models.Notification
 import com.hust.smart_locker.data.models.rq_rsp_object.HistoriesResponse
 import com.hust.smart_locker.data.models.rq_rsp_object.NotificationResponse
 import com.hust.smart_locker.data.models.rq_rsp_object.UpdateNotificationRequest
+import com.hust.smart_locker.data.models.rq_rsp_object.CardResponse
+import com.hust.smart_locker.data.models.rq_rsp_object.CardRegistrationResponse
+import com.hust.smart_locker.data.models.rq_rsp_object.LockCardRequest
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
@@ -37,4 +41,14 @@ interface SmartLockerApi {
 
     @GET("logs/user/{userId}")
     suspend fun getAllUseLogByUserId(@Path("userId") userId: Int): Response<HistoriesResponse>
+
+    // Card APIs
+    @GET("cards/my-card")
+    suspend fun getMyCard(): Response<CardResponse>
+    
+    @POST("cards/register/request")
+    suspend fun registerCard(): Response<CardRegistrationResponse>
+    
+    @PATCH("cards/my-card/lock")
+    suspend fun lockCard(@Body request: LockCardRequest): Response<CardResponse>
 }

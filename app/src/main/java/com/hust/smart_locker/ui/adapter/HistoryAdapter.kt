@@ -63,6 +63,8 @@ class HistoryAdapter(
             binding.tvTime.text = getTimeFromIso(history.time)
             binding.tvDate.text = getDateFromIso(history.time)
             binding.badgeAction.text = history.action
+            
+            // Set action icon and badge background
             if (history.action == "BORROW") {
                 binding.ivActionIcon.setImageResource(R.drawable.ic_lock_open)
                 binding.badgeAction.setBackgroundResource(R.drawable.bg_badge_action_borrow)
@@ -72,6 +74,27 @@ class HistoryAdapter(
             } else {
                 binding.ivActionIcon.setImageResource(R.drawable.ic_lock_open)
                 binding.badgeAction.setBackgroundResource(R.drawable.bg_badge_action_unlock)
+            }
+            
+            // Set method icon and text
+            when (history.method) {
+                "MOBILE_APP" -> {
+                    binding.ivMethodIcon.setImageResource(R.drawable.ic_mobile)
+                    binding.tvMethod.text = "Mobile"
+                }
+                "RFID_CARD" -> {
+                    binding.ivMethodIcon.setImageResource(R.drawable.ic_card)
+                    binding.tvMethod.text = "Rfid Card"
+                }
+                "ADMIN" -> {
+                    binding.ivMethodIcon.setImageResource(R.drawable.ic_admin)
+                    binding.tvMethod.text = "Admin"
+                }
+                else -> {
+                    // Default fallback
+                    binding.ivMethodIcon.setImageResource(R.drawable.ic_mobile)
+                    binding.tvMethod.text = "Mobile"
+                }
             }
         }
 

@@ -32,6 +32,8 @@ interface Dao {
     suspend fun updateLocker(locker: Locker)
     @Query("SELECT * FROM lockers")
     fun getAllLockers(): LiveData<List<Locker>>
+    @Query("DELETE FROM lockers")
+    suspend fun clearLockers()
 
 
     //Notification Dao
@@ -41,6 +43,8 @@ interface Dao {
     suspend fun updateNotification(notification: Notification)
     @Query("SELECT * FROM notifications")
     fun getAllNotifications(): LiveData<List<Notification>>
+    @Query("DELETE FROM notifications")
+    suspend fun clearNotifications()
 
 
     //History Dao
@@ -48,5 +52,7 @@ interface Dao {
     suspend fun insertListHistory(histories: List<History>)
     @Query("SELECT * FROM use_log")
     fun getAllHistory(): LiveData<List<History>>
+    @Query("DELETE FROM use_log")
+    suspend fun clearHistory()
 
 }

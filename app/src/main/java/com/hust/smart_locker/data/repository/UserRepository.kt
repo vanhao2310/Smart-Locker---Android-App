@@ -16,7 +16,8 @@ import javax.inject.Singleton
 @Singleton  //chi tao 1 instance duy nhat
 class UserRepository @Inject constructor(
     private val apiService: SmartLockerApi,
-    private val dao: Dao
+    private val dao: Dao,
+    private val sessionManager: com.hust.smart_locker.data.local.SessionManager
 ) {
 
     suspend fun login(username: String, password: String): Result<User> {
@@ -28,6 +29,8 @@ class UserRepository @Inject constructor(
                 if (response.isSuccessful) {
                     val loginResponse = response.body()
                     if (loginResponse != null) {
+                        // Xóa dữ liệu cũ của user trước đó trước khi insert user mới
+                        clearAllUserData()
                         val user = loginResponse.toUserEntity()
                         dao.insertUser(user)
                         Result.success(user)
@@ -51,6 +54,20 @@ class UserRepository @Inject constructor(
 
     fun getUserInfo(): LiveData<User> {
         return dao.getUser()
+    }
+
+    suspend fun logout() {
+        withContext(Dispatchers.IO) {
+            clearAllUserData()
+            sessionManager.clearAuthToken()
+        }
+    }
+
+    private suspend fun clearAllUserData() {
+        dao.clearUser()
+        dao.clearHistory()
+        dao.clearNotifications()
+        dao.clearLockers()
     }
 
 }

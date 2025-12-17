@@ -69,8 +69,36 @@ class LockerRepository @Inject constructor(
                         Result.failure(Exception("Response message is null"))
                     }
                 } else {
-                    val errorMsg = response.errorBody()?.string() ?: "Unknown error"
-                    Result.failure(Exception("Error ${response.code()}: $errorMsg"))
+                    val errorBody = try {
+                        response.errorBody()?.string() ?: ""
+                    } catch (e: Exception) {
+                        ""
+                    }
+                    
+                    // Try to parse error message from JSON
+                    val errorMessage = try {
+                        if (errorBody.isNotEmpty() && errorBody.contains("message")) {
+                            val messageMatch = Regex("\"message\"\\s*:\\s*\"([^\"]+)\"").find(errorBody)
+                            messageMatch?.groupValues?.get(1) ?: errorBody
+                        } else if (errorBody.isNotEmpty() && errorBody.contains("error")) {
+                            val errorMatch = Regex("\"error\"\\s*:\\s*\"([^\"]+)\"").find(errorBody)
+                            errorMatch?.groupValues?.get(1) ?: errorBody
+                        } else {
+                            errorBody.ifEmpty { "Lỗi không xác định" }
+                        }
+                    } catch (e: Exception) {
+                        errorBody.ifEmpty { "Lỗi không xác định" }
+                    }
+                    
+                    val finalMessage = when (response.code()) {
+                        400 -> "Dữ liệu không hợp lệ: $errorMessage"
+                        401 -> "Chưa đăng nhập hoặc token không hợp lệ"
+                        404 -> "Không tìm thấy tủ: $errorMessage"
+                        500 -> "Lỗi server: $errorMessage"
+                        else -> "Lỗi ${response.code()}: $errorMessage"
+                    }
+                    
+                    Result.failure(Exception(finalMessage))
                 }
             } catch (e: Exception) {
                 Result.failure(e)
@@ -93,8 +121,36 @@ class LockerRepository @Inject constructor(
                         Result.failure(Exception("Response message is null"))
                     }
                 } else {
-                    val errorMsg = response.errorBody()?.string() ?: "Unknown error"
-                    Result.failure(Exception("Error ${response.code()}: $errorMsg"))
+                    val errorBody = try {
+                        response.errorBody()?.string() ?: ""
+                    } catch (e: Exception) {
+                        ""
+                    }
+                    
+                    // Try to parse error message from JSON
+                    val errorMessage = try {
+                        if (errorBody.isNotEmpty() && errorBody.contains("message")) {
+                            val messageMatch = Regex("\"message\"\\s*:\\s*\"([^\"]+)\"").find(errorBody)
+                            messageMatch?.groupValues?.get(1) ?: errorBody
+                        } else if (errorBody.isNotEmpty() && errorBody.contains("error")) {
+                            val errorMatch = Regex("\"error\"\\s*:\\s*\"([^\"]+)\"").find(errorBody)
+                            errorMatch?.groupValues?.get(1) ?: errorBody
+                        } else {
+                            errorBody.ifEmpty { "Lỗi không xác định" }
+                        }
+                    } catch (e: Exception) {
+                        errorBody.ifEmpty { "Lỗi không xác định" }
+                    }
+                    
+                    val finalMessage = when (response.code()) {
+                        400 -> "Dữ liệu không hợp lệ: $errorMessage"
+                        401 -> "Chưa đăng nhập hoặc token không hợp lệ"
+                        404 -> "Không tìm thấy tủ: $errorMessage"
+                        500 -> "Lỗi server: $errorMessage"
+                        else -> "Lỗi ${response.code()}: $errorMessage"
+                    }
+                    
+                    Result.failure(Exception(finalMessage))
                 }
             } catch (e: Exception) {
                 Result.failure(e)
@@ -117,8 +173,36 @@ class LockerRepository @Inject constructor(
                         Result.failure(Exception("Response message is null"))
                     }
                 } else {
-                    val errorMsg = response.errorBody()?.string() ?: "Unknown error"
-                    Result.failure(Exception("Error ${response.code()}: $errorMsg"))
+                    val errorBody = try {
+                        response.errorBody()?.string() ?: ""
+                    } catch (e: Exception) {
+                        ""
+                    }
+                    
+                    // Try to parse error message from JSON
+                    val errorMessage = try {
+                        if (errorBody.isNotEmpty() && errorBody.contains("message")) {
+                            val messageMatch = Regex("\"message\"\\s*:\\s*\"([^\"]+)\"").find(errorBody)
+                            messageMatch?.groupValues?.get(1) ?: errorBody
+                        } else if (errorBody.isNotEmpty() && errorBody.contains("error")) {
+                            val errorMatch = Regex("\"error\"\\s*:\\s*\"([^\"]+)\"").find(errorBody)
+                            errorMatch?.groupValues?.get(1) ?: errorBody
+                        } else {
+                            errorBody.ifEmpty { "Lỗi không xác định" }
+                        }
+                    } catch (e: Exception) {
+                        errorBody.ifEmpty { "Lỗi không xác định" }
+                    }
+                    
+                    val finalMessage = when (response.code()) {
+                        400 -> "Dữ liệu không hợp lệ: $errorMessage"
+                        401 -> "Chưa đăng nhập hoặc token không hợp lệ"
+                        404 -> "Không tìm thấy tủ: $errorMessage"
+                        500 -> "Lỗi server: $errorMessage"
+                        else -> "Lỗi ${response.code()}: $errorMessage"
+                    }
+                    
+                    Result.failure(Exception(finalMessage))
                 }
             } catch (e: Exception) {
                 Result.failure(e)
