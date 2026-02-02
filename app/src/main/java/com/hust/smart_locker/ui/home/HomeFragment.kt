@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -18,7 +19,7 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class HomeFragment : Fragment() {
 
-    private val viewModel: HomeViewModel by viewModels()
+    private val viewModel: HomeViewModel by activityViewModels()
     private lateinit var binding: FragmentHomeBinding
     private lateinit var lockerAdapter: LockerAdapter
 
@@ -109,28 +110,9 @@ class HomeFragment : Fragment() {
 
     private fun observeActionMessage() {
         viewModel.actionMessage.observe(viewLifecycleOwner) { message ->
-            if (message.isNotEmpty() && view != null) {
-                try {
-                    // Sử dụng Snackbar thay vì Toast để đẹp hơn và có thể dismiss
-                    // Sử dụng view từ activity để Snackbar hiển thị đúng vị trí
-                    val rootView = view?.rootView ?: requireActivity().findViewById<ViewGroup>(android.R.id.content)
-                    val snackbar = Snackbar.make(rootView, message, Snackbar.LENGTH_LONG)
-                    
-                    // Đặt màu nền và text dựa trên success/failure
-                    if (message.contains("✅")) {
-                        // Success - màu xanh
-                        snackbar.setBackgroundTint(requireContext().getColor(R.color.green_600))
-                    } else if (message.contains("❌")) {
-                        // Error - màu đỏ
-                        snackbar.setBackgroundTint(requireContext().getColor(R.color.primary_red_600))
-                    }
-                    
-                    snackbar.setTextColor(requireContext().getColor(android.R.color.white))
-                    snackbar.show()
-                } catch (e: Exception) {
-                    // Fallback to Toast if Snackbar fails
-                    Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
-                }
+            if (message.isNotEmpty()) {
+                Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+                viewModel.clearActionMessage()
             }
         }
     }

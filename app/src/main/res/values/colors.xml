@@ -101,6 +101,8 @@
     <color name="text_white">#FFFFFF</color>
     <color name="text_black">#000000</color>
 
+    <color name="white">#FFFFFF</color>
+
     <!-- Gray Shades -->
     <color name="gray_900">#1F2937</color>
     <color name="gray_800">#374151</color>

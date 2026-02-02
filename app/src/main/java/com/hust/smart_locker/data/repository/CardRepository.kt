@@ -120,9 +120,7 @@ class CardRepository @Inject constructor(
                         else -> {
                             val message = if (errorMessage.isNotEmpty() && errorMessage != errorBody) {
                                 errorMessage
-                            } else if (errorBody.isNotEmpty()) {
-                                errorBody
-                            } else {
+                            } else errorBody.ifEmpty {
                                 "Lỗi: ${response.code()}"
                             }
                             Result.failure(Exception(message))
@@ -192,9 +190,7 @@ class CardRepository @Inject constructor(
                         else -> {
                             val message = if (errorMessage.isNotEmpty() && errorMessage != errorBody) {
                                 errorMessage
-                            } else if (errorBody.isNotEmpty()) {
-                                errorBody
-                            } else {
+                            } else errorBody.ifEmpty {
                                 "Lỗi: ${response.code()}"
                             }
                             Result.failure(Exception(message))

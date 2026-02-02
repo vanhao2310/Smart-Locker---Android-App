@@ -36,4 +36,22 @@ class AuthenticationViewModel @Inject constructor(
             }
         }
     }
+
+    fun signup(fullName: String, username: String, email: String, password: String, confirmPassword: String) {
+        if (password != confirmPassword) {
+            _loginResult.value = Result.failure(Exception("Mật khẩu không khớp"))
+            return
+        }
+        viewModelScope.launch {
+            try {
+                _isLoading.value = true
+                val result = userRepository.signup(fullName, username, email, password, confirmPassword)
+                _loginResult.postValue(result)
+            } catch (e: Exception) {
+                _loginResult.value = Result.failure(e)
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
 }

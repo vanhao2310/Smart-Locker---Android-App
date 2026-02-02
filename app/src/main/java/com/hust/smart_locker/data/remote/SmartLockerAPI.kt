@@ -10,6 +10,7 @@ import com.hust.smart_locker.data.models.rq_rsp_object.UpdateNotificationRequest
 import com.hust.smart_locker.data.models.rq_rsp_object.CardResponse
 import com.hust.smart_locker.data.models.rq_rsp_object.CardRegistrationResponse
 import com.hust.smart_locker.data.models.rq_rsp_object.LockCardRequest
+import com.hust.smart_locker.data.models.rq_rsp_object.SignupRequest
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -22,6 +23,9 @@ import retrofit2.http.Query
 interface SmartLockerApi {
     @POST("users/login")
     suspend fun login(@Body request: LoginRequest): Response<LoginResponse>
+
+    @POST("users/signup")
+    suspend fun signup(@Body request: SignupRequest): Response<LoginResponse>
 
     @GET("control/")
     suspend fun getAllLockers(): Response<ListLockerResponse>

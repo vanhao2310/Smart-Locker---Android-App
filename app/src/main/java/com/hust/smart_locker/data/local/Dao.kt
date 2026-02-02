@@ -41,7 +41,7 @@ interface Dao {
     suspend fun insertListNotification(notifications: List<Notification>)
     @Update
     suspend fun updateNotification(notification: Notification)
-    @Query("SELECT * FROM notifications")
+    @Query("SELECT * FROM notifications ORDER BY time DESC")
     fun getAllNotifications(): LiveData<List<Notification>>
     @Query("DELETE FROM notifications")
     suspend fun clearNotifications()
@@ -50,7 +50,7 @@ interface Dao {
     //History Dao
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertListHistory(histories: List<History>)
-    @Query("SELECT * FROM use_log")
+    @Query("SELECT * FROM use_log ORDER BY time DESC")
     fun getAllHistory(): LiveData<List<History>>
     @Query("DELETE FROM use_log")
     suspend fun clearHistory()

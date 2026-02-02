@@ -14,6 +14,7 @@ import com.hust.smart_locker.R
 import com.hust.smart_locker.data.models.Locker
 import com.hust.smart_locker.databinding.DialogLockerDetailBinding
 import dagger.hilt.android.AndroidEntryPoint
+import androidx.core.graphics.drawable.toDrawable
 
 @AndroidEntryPoint
 class DialogLockerDetail : DialogFragment() {
@@ -25,7 +26,7 @@ class DialogLockerDetail : DialogFragment() {
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         binding = DialogLockerDetailBinding.inflate(layoutInflater)
         dialog.setContentView(binding.root)
-        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialog.window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
         dialog.window?.setLayout(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT

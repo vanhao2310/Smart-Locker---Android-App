@@ -74,28 +74,44 @@ class ProfileViewModel @Inject constructor(
             _isLoadingCard.value = true
             _cardError.value = null
             val result = cardRepository.getMyCard()
-            result.onSuccess { card ->
+            if (result.isSuccess) {
+                val card = result.getOrNull()
                 _card.value = card
                 _isLoadingCard.value = false
-            }.onFailure { e ->
-                _cardError.value = e.message
+                
+                // Nếu đã có thẻ thì ẩn thông báo request
+                if (card != null) {
+                    _cardRegistrationRequest.value = null
+                }
+            } else {
+                val error = result.exceptionOrNull()
+                _cardError.value = error?.message
                 _isLoadingCard.value = false
             }
         }
     }
 
+    fun refresh() {
+        loadCard()
+    }
+
     fun registerCard() {
+        if (_cardRegistrationRequest.value?.processStatus == "REQUEST") {
+            _cardError.value = "Bạn đã gửi yêu cầu, vui lòng chờ admin duyệt"
+            return
+        }
         viewModelScope.launch {
             _isLoadingCard.value = true
             _cardError.value = null
             val result = cardRepository.registerCard()
-            result.onSuccess { request ->
-                _cardRegistrationRequest.value = request
+            if (result.isSuccess) {
+                _cardRegistrationRequest.value = result.getOrNull()
                 _isLoadingCard.value = false
                 // Reload card after registration
                 loadCard()
-            }.onFailure { e ->
-                _cardError.value = e.message
+            } else {
+                val error = result.exceptionOrNull()
+                _cardError.value = error?.message
                 _isLoadingCard.value = false
             }
         }
@@ -106,16 +122,20 @@ class ProfileViewModel @Inject constructor(
             _isLoadingCard.value = true
             _cardError.value = null
             val result = cardRepository.lockCard(isLocked)
-            result.onSuccess { card ->
+            if (result.isSuccess) {
+                val card = result.getOrNull()
                 if (card != null) {
                     _card.value = card
                     _lockCardResult.postValue(Result.success(card))
                 }
                 _isLoadingCard.value = false
-            }.onFailure { e ->
-                _cardError.value = e.message
+            } else {
+                val error = result.exceptionOrNull()
+                _cardError.value = error?.message
                 _isLoadingCard.value = false
-                _lockCardResult.postValue(Result.failure(e))
+                if (error != null) {
+                    _lockCardResult.postValue(Result.failure(error))
+                }
             }
         }
     }

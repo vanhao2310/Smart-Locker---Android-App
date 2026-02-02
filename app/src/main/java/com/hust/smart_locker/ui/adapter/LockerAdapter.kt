@@ -20,27 +20,28 @@ class LockerAdapter(
             binding.tvLockerNumber.text = locker.id.takeLast(2)
             binding.tvLockerLocation.text = locker.location
 
-            if (locker.connectionStatus.uppercase() == "CONNECTED") {
-                if (locker.status.uppercase() == "FREE") {
-                        binding.tvLockerStatus.text = "Trống"
-                        binding.tvLockerStatus.setTextColor(
-                            ContextCompat.getColor(binding.root.context, R.color.status_empty_text)
-                        )
-                        binding.ivLockerIcon.setImageResource(R.drawable.ic_lock_open)
-                        binding.viewLockerIconBg.setBackgroundResource(R.drawable.circle_status_empty)
-                        binding.layoutLockerContent.setBackgroundResource(R.drawable.gradient_locker_empty)
-                } else {
-                        binding.tvLockerStatus.text = "Đang dùng"
-                        binding.tvLockerStatus.setTextColor(
-                            ContextCompat.getColor(
-                                binding.root.context,
-                                R.color.status_occupied_text
-                            )
-                        )
-                        binding.ivLockerIcon.setImageResource(R.drawable.ic_lock)
-                        binding.viewLockerIconBg.setBackgroundResource(R.drawable.circle_status_occupied)
-                        binding.layoutLockerContent.setBackgroundResource(R.drawable.gradient_locker_occupied)
-                }
+            val isConnected = locker.connectionStatus.equals("CONNECTED", ignoreCase = true)
+            val status = locker.status.uppercase()
+
+            if (isConnected && status == "FREE") {
+                binding.tvLockerStatus.text = "Trống"
+                binding.tvLockerStatus.setTextColor(
+                    ContextCompat.getColor(binding.root.context, R.color.status_empty_text)
+                )
+                binding.ivLockerIcon.setImageResource(R.drawable.ic_lock_open)
+                binding.viewLockerIconBg.setBackgroundResource(R.drawable.circle_status_empty)
+                binding.layoutLockerContent.setBackgroundResource(R.drawable.gradient_locker_empty)
+            } else if (isConnected && status == "IN_USE") {
+                binding.tvLockerStatus.text = "Đang dùng"
+                binding.tvLockerStatus.setTextColor(
+                    ContextCompat.getColor(
+                        binding.root.context,
+                        R.color.status_occupied_text
+                    )
+                )
+                binding.ivLockerIcon.setImageResource(R.drawable.ic_lock)
+                binding.viewLockerIconBg.setBackgroundResource(R.drawable.circle_status_occupied)
+                binding.layoutLockerContent.setBackgroundResource(R.drawable.gradient_locker_occupied)
             } else {
                 binding.tvLockerStatus.text = "Lỗi"
                 binding.tvLockerStatus.setTextColor(

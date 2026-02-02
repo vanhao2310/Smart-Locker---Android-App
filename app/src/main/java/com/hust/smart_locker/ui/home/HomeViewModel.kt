@@ -28,6 +28,10 @@ class HomeViewModel @Inject constructor(
     private val _actionMessage = MutableLiveData<String>()
     val actionMessage: LiveData<String> = _actionMessage
 
+    fun clearActionMessage() {
+        _actionMessage.value = ""
+    }
+
     private val _emptyCount = MutableLiveData(0)
     val emptyCount: LiveData<Int> = _emptyCount
 
@@ -61,9 +65,14 @@ class HomeViewModel @Inject constructor(
             _lockersLiveData.value = l
 
             //update status card
-            _emptyCount.value = l.count { it.status == "FREE" }
-            _usingCount.value = l.count { it.status == "IN_USE" }
-            _errorCount.value = l.count { it.status == "ERROR" }
+            val connectedLockers = l.filter { it.connectionStatus.equals("CONNECTED", ignoreCase = true) }
+            val disconnectedCount = l.size - connectedLockers.size
+
+            _emptyCount.value = connectedLockers.count { it.status.equals("FREE", ignoreCase = true) }
+            _usingCount.value = connectedLockers.count { it.status.equals("IN_USE", ignoreCase = true) }
+            _errorCount.value = disconnectedCount + connectedLockers.count {
+                !it.status.equals("FREE", ignoreCase = true) && !it.status.equals("IN_USE", ignoreCase = true)
+            }
         }
     }
 
@@ -88,16 +97,16 @@ class HomeViewModel @Inject constructor(
                 _isLoading.value = true
                 val result = lockerRepository.borrowLocker(locker.id)
                 if (result.isSuccess) {
-                    _actionMessage.value = "✅ Mượn tủ thành công!"
+                    _actionMessage.value = "Mượn tủ thành công!"
                     lockerRepository.refreshLockers()
                 } else {
                     val error = result.exceptionOrNull()
                     val errorMsg = error?.message ?: "Không xác định"
-                    _actionMessage.value = "❌ Mượn tủ thất bại: $errorMsg"
+                    _actionMessage.value = "Mượn tủ thất bại: $errorMsg"
                     Log.e("Locker", "Borrow failed: $errorMsg", error)
                 }
             } catch (e: Exception) {
-                _actionMessage.value = "❌ Mượn tủ thất bại: ${e.message ?: "Lỗi không xác định"}"
+                _actionMessage.value = "Mượn tủ thất bại: ${e.message ?: "Lỗi không xác định"}"
                 Log.e("Locker", "Borrow exception: ${e.message}", e)
             } finally {
                 _isLoading.value = false
@@ -111,16 +120,16 @@ class HomeViewModel @Inject constructor(
                 _isLoading.value = true
                 val result = lockerRepository.openLocker(locker.id)
                 if (result.isSuccess) {
-                    _actionMessage.value = "✅ Mở tủ thành công!"
+                    _actionMessage.value = "Mở tủ thành công!"
                     lockerRepository.refreshLockers()
                 } else {
                     val error = result.exceptionOrNull()
                     val errorMsg = error?.message ?: "Không xác định"
-                    _actionMessage.value = "❌ Mở tủ thất bại: $errorMsg"
+                    _actionMessage.value = "Mở tủ thất bại: $errorMsg"
                     Log.e("Locker", "Open failed: $errorMsg", error)
                 }
             } catch (e: Exception) {
-                _actionMessage.value = "❌ Mở tủ thất bại: ${e.message ?: "Lỗi không xác định"}"
+                _actionMessage.value = "Mở tủ thất bại: ${e.message ?: "Lỗi không xác định"}"
                 Log.e("Locker", "Open exception: ${e.message}", e)
             } finally {
                 _isLoading.value = false
@@ -134,16 +143,16 @@ class HomeViewModel @Inject constructor(
                 _isLoading.value = true
                 val result = lockerRepository.returnLocker(locker.id)
                 if (result.isSuccess) {
-                    _actionMessage.value = "✅ Trả tủ thành công!"
+                    _actionMessage.value = "Trả tủ thành công!"
                     lockerRepository.refreshLockers()
                 } else {
                     val error = result.exceptionOrNull()
                     val errorMsg = error?.message ?: "Không xác định"
-                    _actionMessage.value = "❌ Trả tủ thất bại: $errorMsg"
+                    _actionMessage.value = "Trả tủ thất bại: $errorMsg"
                     Log.e("Locker", "Return failed: $errorMsg", error)
                 }
             } catch (e: Exception) {
-                _actionMessage.value = "❌ Trả tủ thất bại: ${e.message ?: "Lỗi không xác định"}"
+                _actionMessage.value = "Trả tủ thất bại: ${e.message ?: "Lỗi không xác định"}"
                 Log.e("Locker", "Return exception: ${e.message}", e)
             } finally {
                 _isLoading.value = false

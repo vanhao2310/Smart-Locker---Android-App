@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.LiveData
 import com.hust.smart_locker.data.local.Dao
 import com.hust.smart_locker.data.models.rq_rsp_object.LoginRequest
+import com.hust.smart_locker.data.models.rq_rsp_object.SignupRequest
 import com.hust.smart_locker.data.models.User
 import com.hust.smart_locker.data.remote.SmartLockerApi
 import kotlinx.coroutines.Dispatchers
@@ -54,6 +55,36 @@ class UserRepository @Inject constructor(
 
     fun getUserInfo(): LiveData<User> {
         return dao.getUser()
+    }
+
+    suspend fun signup(fullName: String, username: String, email: String, password: String, confirmPassword: String): Result<User> {
+        return withContext(Dispatchers.IO) {
+            try {
+                val signupRequest = SignupRequest(fullName, username, email, password, confirmPassword)
+                val response = apiService.signup(signupRequest)
+
+                if (response.isSuccessful) {
+                    val loginResponse = response.body()
+                    if (loginResponse != null) {
+                        clearAllUserData()
+                        val user = loginResponse.toUserEntity()
+                        dao.insertUser(user)
+                        Result.success(user)
+                    } else {
+                        Result.failure(Exception("Signup response body is null"))
+                    }
+                } else {
+                    Result.failure(Exception(when (response.code()) {
+                        400 -> "Dữ liệu không hợp lệ hoặc tài khoản đã tồn tại"
+                        500 -> "Lỗi server"
+                        else -> "Lỗi đăng ký"
+                    }))
+                }
+            } catch (e: Exception) {
+                Log.e("Error", e.toString())
+                Result.failure(e)
+            }
+        }
     }
 
     suspend fun logout() {

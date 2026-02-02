@@ -44,9 +44,11 @@ class ProfileFragment : Fragment() {
         observeCardRegistrationRequest()
         observeCardError()
         observeLockCardResult()
+        observeLoading()
         setupLogoutButton()
         setupRequestCardButton()
         setupLockCardButton()
+        setupRefresh()
 
     }
 
@@ -70,6 +72,18 @@ class ProfileFragment : Fragment() {
                 val newLockStatus = !(currentCard.isLocked ?: false)
                 viewModel.lockCard(newLockStatus)
             }
+        }
+    }
+
+    private fun setupRefresh() {
+        binding.swipeRefreshLayout.setOnRefreshListener {
+            viewModel.refresh()
+        }
+    }
+
+    private fun observeLoading() {
+        viewModel.isLoadingCard.observe(viewLifecycleOwner) { loading ->
+            binding.swipeRefreshLayout.isRefreshing = loading
         }
     }
 
@@ -143,14 +157,27 @@ class ProfileFragment : Fragment() {
             if (request != null) {
                 binding.layoutRequestStatus.visibility = View.VISIBLE
                 val statusText = when (request.processStatus) {
-                    "REQUEST" -> "Đang chờ xử lý yêu cầu mở thẻ"
-                    "APPROVED" -> "Yêu cầu đã được chấp nhận"
-                    "REJECTED" -> "Yêu cầu đã bị từ chối"
-                    else -> "Trạng thái: ${request.processStatus}"
+                    "REQUEST" -> {
+                        binding.btnRequestCard.isEnabled = false
+                        "Đang chờ xử lý yêu cầu mở thẻ"
+                    }
+                    "APPROVED" -> {
+                        binding.btnRequestCard.isEnabled = true
+                        "Yêu cầu đã được chấp nhận"
+                    }
+                    "REJECTED" -> {
+                        binding.btnRequestCard.isEnabled = true
+                        "Yêu cầu đã bị từ chối"
+                    }
+                    else -> {
+                        binding.btnRequestCard.isEnabled = true
+                        "Trạng thái: ${request.processStatus}"
+                    }
                 }
                 binding.tvRequestStatus.text = statusText
             } else {
                 binding.layoutRequestStatus.visibility = View.GONE
+                binding.btnRequestCard.isEnabled = true
             }
         }
     }

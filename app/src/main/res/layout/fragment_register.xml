@@ -45,6 +45,40 @@
                 android:fontFamily="sans-serif"
                 android:layout_marginBottom="20dp" />
 
+            <!-- Full Name Input -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Họ và tên"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium"
+                android:layout_marginBottom="8dp" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
+
+                <EditText
+                    android:id="@+id/etFullName"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:hint="Nguyễn Văn A"
+                    android:textColorHint="@color/gray_400"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:fontFamily="sans-serif"
+                    android:background="@drawable/bg_input"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:inputType="textPersonName"
+                    android:maxLines="1"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
             <!-- Email Input -->
             <TextView
                 android:layout_width="wrap_content"
@@ -60,17 +94,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp">
 
-                <ImageView
-                    android:id="@+id/icEmail"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/ic_mail"
-                    android:layout_marginStart="12dp"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:tint="@color/gray_400" />
-
                 <EditText
                     android:id="@+id/etEmail"
                     android:layout_width="0dp"
@@ -81,7 +104,7 @@
                     android:textSize="16sp"
                     android:fontFamily="sans-serif"
                     android:background="@drawable/bg_input"
-                    android:paddingStart="44dp"
+                    android:paddingStart="12dp"
                     android:paddingEnd="12dp"
                     android:inputType="textEmailAddress"
                     android:maxLines="1"
@@ -90,7 +113,7 @@
                     app:layout_constraintEnd_toEndOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Phone Input -->
+            
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -105,17 +128,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp">
 
-                <ImageView
-                    android:id="@+id/icUser"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:src="@drawable/ic_user"
-                    android:layout_marginStart="12dp"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:tint="@color/gray_400" />
-
                 <EditText
                     android:id="@+id/etPhone"
                     android:layout_width="0dp"
@@ -126,7 +138,7 @@
                     android:textSize="16sp"
                     android:fontFamily="sans-serif"
                     android:background="@drawable/bg_input"
-                    android:paddingStart="20dp"
+                    android:paddingStart="12dp"
                     android:paddingEnd="12dp"
                     android:maxLines="1"
                     app:layout_constraintTop_toTopOf="parent"
@@ -197,6 +209,17 @@
                 android:fontFamily="sans-serif-medium"
                 android:background="@drawable/bg_button_primary" />
         </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:elevation="10dp" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.core.widget.NestedScrollView>
